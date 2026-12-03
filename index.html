@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TBSY - Boutique en ligne</title>
+<meta name="description" content="TBSY, boutique en ligne au Sénégal. Commandez simplement par WhatsApp, paiement Wave, Orange Money ou à la livraison.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  /* Mise en page : bandeau tricolore, hero aligné à gauche, grille de produits, panier en tiroir. */
+  :root {
+    --bg: #F4F6F2;
+    --surface: #FFFFFF;
+    --ink: #12281F;
+    --muted: #5A6B62;
+    --line: #DCE3DC;
+    --accent: #0B6B3A;
+    --on-accent: #FFFFFF;
+    --sun: #F4B400;
+    --flag-red: #D7263D;
+    --tile-l: 86%;
+    --font-display: "Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
+    --font-body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0E1A14; --surface: #15251C; --ink: #EAF1EC; --muted: #9DB0A5;
+      --line: #25382D; --accent: #3DBB74; --on-accent: #08150D; --tile-l: 22%;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0E1A14; --surface: #15251C; --ink: #EAF1EC; --muted: #9DB0A5;
+    --line: #25382D; --accent: #3DBB74; --on-accent: #08150D; --tile-l: 22%;
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-text-size-adjust: 100%;
+  }
+  img { max-width: 100%; display: block; }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  :focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
+  .wrap {
+    max-width: 72rem;
+    margin-inline: auto;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+
+  .flag { height: 6px; background: linear-gradient(90deg, var(--accent) 0 33.33%, var(--sun) 33.33% 66.66%, var(--flag-red) 66.66%); }
+
+  header.top {
+    position: sticky; top: 0; z-index: 20;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+  }
+  .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 12px; }
+  .logo { font-family: var(--font-display); font-weight: 800; font-size: 1.75rem; letter-spacing: .04em; text-decoration: none; color: var(--ink); }
+  .logo span { color: var(--accent); }
+  .cart-btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--accent); color: var(--on-accent);
+    border: 0; border-radius: 999px; padding: 10px 18px; font-weight: 700; cursor: pointer;
+  }
+  .cart-btn .count { background: var(--sun); color: #12281F; border-radius: 999px; min-width: 1.5rem; height: 1.5rem; display: grid; place-items: center; font-size: .85rem; padding-inline: 6px; }
+
+  .hero { padding-block: clamp(32px, 7vw, 72px) clamp(24px, 5vw, 48px); }
+  .hero h1 {
+    font-family: var(--font-display); font-weight: 800;
+    font-size: clamp(2.2rem, 7vw, 4.2rem); line-height: 1.02; letter-spacing: -.02em;
+    margin: 0 0 16px; max-width: 16ch; text-wrap: balance;
+  }
+  .hero h1 mark { background: linear-gradient(transparent 62%, var(--sun) 62% 92%, transparent 92%); color: inherit; }
+  .hero p { margin: 0 0 24px; color: var(--muted); max-width: 52ch; font-size: 1.1rem; }
+  .hero .perks { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0; list-style: none; }
+  .hero .perks li { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 6px 14px; font-size: .9rem; font-weight: 500; }
+
+  .toolbar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; padding-block: 8px 20px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 8px 16px; cursor: pointer; font-weight: 500; }
+  .chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .search { flex: 1 1 14rem; max-width: 20rem; border: 1px solid var(--line); background: var(--surface); border-radius: 10px; padding: 10px 14px; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: 20px; padding-bottom: 56px; }
+  .card { display: flex; flex-direction: column; min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+  .tile { aspect-ratio: 4 / 3; background: hsl(var(--h, 150) 32% var(--tile-l)); display: grid; place-items: center; overflow: hidden; }
+  .tile img { width: 100%; height: 100%; object-fit: cover; }
+  .tile b { font-family: var(--font-display); font-size: 3.4rem; font-weight: 800; color: hsl(var(--h, 150) 40% 35%); opacity: .55; }
+  .card .body { display: flex; flex-direction: column; gap: 6px; padding: 14px 16px 16px; flex: 1; }
+  .card .cat { font-size: .75rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 700; }
+  .card h3 { margin: 0; font-size: 1.05rem; line-height: 1.3; }
+  .card p { margin: 0; color: var(--muted); font-size: .92rem; flex: 1; }
+  .card .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 8px; }
+  .price { font-family: var(--font-display); font-weight: 800; font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+  .add { border: 2px solid var(--accent); color: var(--accent); background: transparent; border-radius: 10px; padding: 8px 14px; font-weight: 700; cursor: pointer; }
+  .add:hover { background: var(--accent); color: var(--on-accent); }
+  .empty { grid-column: 1 / -1; text-align: center; color: var(--muted); padding: 40px 0; }
+
+  .how { border-top: 1px solid var(--line); padding-block: 40px; }
+  .how h2, .contact h2 { font-family: var(--font-display); font-size: 1.6rem; margin: 0 0 20px; }
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 20px; list-style: none; padding: 0; margin: 0; counter-reset: s; }
+  .steps li { counter-increment: s; padding-left: 44px; position: relative; }
+  .steps li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 32px; height: 32px; border-radius: 50%; background: var(--sun); color: #12281F; font-weight: 800; display: grid; place-items: center; }
+  .steps strong { display: block; }
+  .steps span { color: var(--muted); font-size: .95rem; }
+
+  footer { border-top: 1px solid var(--line); padding-block: 28px; color: var(--muted); font-size: .9rem; }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+
+  /* Panier */
+  .overlay { position: fixed; inset: 0; background: rgb(0 0 0 / .5); z-index: 40; opacity: 0; pointer-events: none; transition: opacity .2s; }
+  .overlay.open { opacity: 1; pointer-events: auto; }
+  .drawer {
+    position: fixed; z-index: 50; right: 0; top: 0; bottom: 0; width: min(100%, 26rem);
+    background: var(--bg); border-left: 1px solid var(--line);
+    display: flex; flex-direction: column;
+    transform: translateX(100%); transition: transform .25s;
+    padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  .drawer.open { transform: none; }
+  .drawer header { display: flex; align-items: center; justify-content: space-between; padding: 16px; border-bottom: 1px solid var(--line); }
+  .drawer header h2 { margin: 0; font-family: var(--font-display); font-size: 1.3rem; }
+  .close { border: 0; background: transparent; font-size: 1.8rem; line-height: 1; cursor: pointer; padding: 4px 10px; }
+  .drawer .scroll { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 16px; }
+  .lines { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+  .line { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+  .line .n { font-weight: 700; min-width: 0; }
+  .line .p { font-variant-numeric: tabular-nums; font-weight: 700; }
+  .qty { display: inline-flex; align-items: center; gap: 8px; }
+  .qty button { width: 32px; height: 32px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); cursor: pointer; font-weight: 800; }
+  .qty output { min-width: 1.5rem; text-align: center; font-variant-numeric: tabular-nums; }
+  .remove { border: 0; background: transparent; color: var(--muted); text-decoration: underline; cursor: pointer; justify-self: end; font-size: .85rem; }
+  .total { display: flex; justify-content: space-between; font-family: var(--font-display); font-weight: 800; font-size: 1.3rem; font-variant-numeric: tabular-nums; }
+  .field { display: flex; flex-direction: column; gap: 4px; }
+  .field label { font-weight: 700; font-size: .9rem; }
+  .field input, .field select, .field textarea { border: 1px solid var(--line); background: var(--surface); border-radius: 10px; padding: 10px 12px; width: 100%; }
+  .drawer footer { padding: 16px; border-top: 1px solid var(--line); display: block; }
+  .order { width: 100%; border: 0; border-radius: 12px; padding: 14px; background: #1FA855; color: #fff; font-weight: 800; font-size: 1.05rem; cursor: pointer; }
+  .order:disabled { opacity: .45; cursor: not-allowed; }
+  .hint { margin: 8px 0 0; color: var(--muted); font-size: .85rem; text-align: center; }
+  .error { color: var(--flag-red); font-size: .85rem; min-height: 1.1em; margin: 0; }
+  .empty-cart { color: var(--muted); text-align: center; padding: 32px 0; }
+
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+<div class="flag" aria-hidden="true"></div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#" aria-label="TBSY, accueil">TB<span>SY</span></a>
+    <button class="cart-btn" id="openCart" type="button" aria-label="Ouvrir le panier">
+      Panier <span class="count" id="cartCount">0</span>
+    </button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <h1>La boutique <mark>TBSY</mark>, livrée chez vous.</h1>
+      <p>Choisissez vos articles, ajoutez-les au panier et envoyez votre commande directement sur WhatsApp. Simple, rapide, sans compte à créer.</p>
+      <ul class="perks">
+        <li>Prix en FCFA</li>
+        <li>Wave et Orange Money</li>
+        <li>Paiement à la livraison</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="catalogue">
+    <div class="wrap">
+      <div class="toolbar">
+        <div class="chips" id="chips" role="group" aria-label="Catégories"></div>
+        <input class="search" id="search" type="search" placeholder="Rechercher un article" aria-label="Rechercher un article">
+      </div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <section class="how">
+    <div class="wrap">
+      <h2>Comment commander</h2>
+      <ol class="steps">
+        <li><strong>Choisissez</strong><span>Ajoutez vos articles au panier.</span></li>
+        <li><strong>Envoyez sur WhatsApp</strong><span>Indiquez votre nom, votre adresse et votre mode de paiement.</span></li>
+        <li><strong>Recevez</strong><span>Nous confirmons la commande et la livraison avec vous.</span></li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="year"></span> TBSY. Tous droits réservés.</span>
+    <span>Sénégal</span>
+  </div>
+</footer>
+
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" aria-label="Panier" aria-hidden="true">
+  <header>
+    <h2>Votre panier</h2>
+    <button class="close" id="closeCart" type="button" aria-label="Fermer le panier">&times;</button>
+  </header>
+  <div class="scroll">
+    <ul class="lines" id="lines"></ul>
+    <div id="checkout">
+      <div class="total"><span>Total</span><span id="total">0 FCFA</span></div>
+      <form id="form" novalidate style="display:flex;flex-direction:column;gap:12px;margin-top:16px">
+        <div class="field"><label for="fName">Votre nom</label><input id="fName" autocomplete="name" required></div>
+        <div class="field"><label for="fPhone">Votre numéro</label><input id="fPhone" type="tel" autocomplete="tel" placeholder="77 000 00 00" required></div>
+        <div class="field"><label for="fAddress">Adresse de livraison</label><textarea id="fAddress" rows="2" placeholder="Quartier, ville, repère" required></textarea></div>
+        <div class="field"><label for="fPay">Paiement</label><select id="fPay"></select></div>
+        <p class="error" id="error" role="alert"></p>
+      </form>
+    </div>
+  </div>
+  <footer>
+    <button class="order" id="order" type="button" disabled>Commander sur WhatsApp</button>
+    <p class="hint">Votre commande s'ouvre dans WhatsApp, prête à envoyer.</p>
+  </footer>
+</aside>
+
+<script>
+/* ============ À MODIFIER ============ */
+const CONFIG = {
+  shop: "TBSY",
+  // Numéro WhatsApp de la boutique, format international sans + ni espaces (221 = Sénégal)
+  whatsapp: "221770000000",
+  currency: "FCFA",
+  payments: ["Wave", "Orange Money", "Paiement à la livraison"]
+};
+
+// Vos produits. "image" : mettez le nom du fichier photo (ex. "images/robe.jpg"), ou laissez vide.
+const PRODUCTS = [
+  { id: 1, name: "Robe en wax", category: "Mode", price: 15000, desc: "Tissu wax coloré, coupe ajustée.", image: "" },
+  { id: 2, name: "Sandales en cuir", category: "Mode", price: 12000, desc: "Cuir souple, fabrication artisanale.", image: "" },
+  { id: 3, name: "Sac à main", category: "Accessoires", price: 18000, desc: "Grand format, deux compartiments.", image: "" },
+  { id: 4, name: "Montre classique", category: "Accessoires", price: 22000, desc: "Bracelet métal, résistante à l'eau.", image: "" },
+  { id: 5, name: "Écouteurs sans fil", category: "Électronique", price: 9500, desc: "Bluetooth, boîtier de charge inclus.", image: "" },
+  { id: 6, name: "Beurre de karité", category: "Beauté", price: 3500, desc: "100 % naturel, pot de 250 g.", image: "" }
+];
+/* ================================== */
+
+const $ = (s) => document.querySelector(s);
+const fmt = (n) => new Intl.NumberFormat("fr-FR").format(n).replace(/[  ]/g, " ") + " " + CONFIG.currency;
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+let cart = {};
+try { cart = JSON.parse(localStorage.getItem("tbsy-cart") || "{}") || {}; } catch (e) { cart = {}; }
+const saveCart = () => { try { localStorage.setItem("tbsy-cart", JSON.stringify(cart)); } catch (e) {} };
+
+let category = "Tout";
+let query = "";
+
+$("#year").textContent = new Date().getFullYear();
+$("#fPay").innerHTML = CONFIG.payments.map((p) => `<option>${esc(p)}</option>`).join("");
+
+function renderChips() {
+  const cats = ["Tout", ...new Set(PRODUCTS.map((p) => p.category))];
+  $("#chips").innerHTML = cats.map((c) => `<button class="chip" type="button" aria-pressed="${c === category}" data-cat="${esc(c)}">${esc(c)}</button>`).join("");
+}
+
+function renderGrid() {
+  const q = query.trim().toLowerCase();
+  const list = PRODUCTS.filter((p) =>
+    (category === "Tout" || p.category === category) &&
+    (!q || (p.name + " " + p.desc).toLowerCase().includes(q))
+  );
+  if (!list.length) { $("#grid").innerHTML = `<p class="empty">Aucun article trouvé.</p>`; return; }
+  $("#grid").innerHTML = list.map((p) => {
+    const hue = (p.id * 47) % 360;
+    const visual = p.image ? `<img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy">` : `<b>${esc(p.name.charAt(0))}</b>`;
+    return `<article class="card">
+      <div class="tile" style="--h:${hue}">${visual}</div>
+      <div class="body">
+        <span class="cat">${esc(p.category)}</span>
+        <h3>${esc(p.name)}</h3>
+        <p>${esc(p.desc)}</p>
+        <div class="row"><span class="price">${fmt(p.price)}</span>
+        <button class="add" type="button" data-add="${p.id}" aria-label="Ajouter ${esc(p.name)} au panier">Ajouter</button></div>
+      </div>
+    </article>`;
+  }).join("");
+}
+
+function cartItems() {
+  return Object.entries(cart).map(([id, qty]) => ({ p: PRODUCTS.find((x) => x.id === Number(id)), qty })).filter((x) => x.p && x.qty > 0);
+}
+
+function renderCart() {
+  const items = cartItems();
+  const count = items.reduce((s, x) => s + x.qty, 0);
+  const total = items.reduce((s, x) => s + x.qty * x.p.price, 0);
+  $("#cartCount").textContent = count;
+  $("#total").textContent = fmt(total);
+  $("#order").disabled = !count;
+  $("#checkout").hidden = !count;
+  $("#lines").innerHTML = count ? items.map(({ p, qty }) => `<li class="line">
+      <span class="n">${esc(p.name)}</span><span class="p">${fmt(p.price * qty)}</span>
+      <span class="qty"><button type="button" data-dec="${p.id}" aria-label="Retirer un">-</button><output>${qty}</output><button type="button" data-inc="${p.id}" aria-label="Ajouter un">+</button></span>
+      <button class="remove" type="button" data-del="${p.id}">Supprimer</button>
+    </li>`).join("") : `<li class="empty-cart">Votre panier est vide.</li>`;
+  saveCart();
+}
+
+function openCart(open) {
+  $("#drawer").classList.toggle("open", open);
+  $("#overlay").classList.toggle("open", open);
+  $("#drawer").setAttribute("aria-hidden", String(!open));
+  document.body.style.overflow = open ? "hidden" : "";
+  if (open) $("#closeCart").focus();
+}
+
+document.addEventListener("click", (e) => {
+  const t = e.target.closest("button");
+  if (!t) return;
+  if (t.dataset.cat) { category = t.dataset.cat; renderChips(); renderGrid(); }
+  if (t.dataset.add) { const id = t.dataset.add; cart[id] = (cart[id] || 0) + 1; renderCart(); t.textContent = "Ajouté"; setTimeout(() => (t.textContent = "Ajouter"), 900); }
+  if (t.dataset.inc) { cart[t.dataset.inc]++; renderCart(); }
+  if (t.dataset.dec) { cart[t.dataset.dec]--; if (cart[t.dataset.dec] <= 0) delete cart[t.dataset.dec]; renderCart(); }
+  if (t.dataset.del) { delete cart[t.dataset.del]; renderCart(); }
+});
+$("#search").addEventListener("input", (e) => { query = e.target.value; renderGrid(); });
+$("#openCart").addEventListener("click", () => openCart(true));
+$("#closeCart").addEventListener("click", () => openCart(false));
+$("#overlay").addEventListener("click", () => openCart(false));
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") openCart(false); });
+
+$("#order").addEventListener("click", () => {
+  const name = $("#fName").value.trim();
+  const phone = $("#fPhone").value.trim();
+  const address = $("#fAddress").value.trim();
+  const err = $("#error");
+  if (!name || !phone || !address) { err.textContent = "Remplissez votre nom, votre numéro et votre adresse."; return; }
+  err.textContent = "";
+  const items = cartItems();
+  const total = items.reduce((s, x) => s + x.qty * x.p.price, 0);
+  const lines = items.map(({ p, qty }) => `- ${qty} x ${p.name} : ${fmt(p.price * qty)}`).join("\n");
+  const msg = `Bonjour ${CONFIG.shop}, je souhaite commander :\n${lines}\n\nTotal : ${fmt(total)}\nNom : ${name}\nTéléphone : ${phone}\nAdresse : ${address}\nPaiement : ${$("#fPay").value}`;
+  window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+});
+
+renderChips(); renderGrid(); renderCart();
+</script>
+</body>
+</html>
